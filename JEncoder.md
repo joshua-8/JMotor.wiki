@@ -12,3 +12,8 @@ Communicates with this absolute encoder (over I2C). The encoder provides angle m
 
 ### wiring to this encoder
 
+
+## JEncoderAttachInterruptPWMAbsolute.h
+reads PWM signal from absolute encoder
+
+### pwmSettings struct
