@@ -21,10 +21,12 @@ for 5v microcontrollers:
 
 [this arduino reference page for I2C tells what pins are SDA and SCL on some standard Arduino boards](https://www.arduino.cc/en/reference/wire)
 
+Remember to add pull up resistors on I2C lines (~4.7k for 5v, ~2.4k for 3.3v microcontrollers).
+
 
 ### address setting
 
-You can get the encoder to have one of 4 different I2C addresses by changing the states of the two pins labeled A1 and A2. The pins get pulled LOW by default so leaving them disconnected default to address 64. To pull a pin high, connect it to the 3.3v pin of the encoder (not 5 volts!).
+You can get the encoder to have one of 4 different I2C addresses by changing the states of the two pins labeled A1 and A2. The pins get pulled LOW by default so leaving them disconnected default to address 64. To pull a pin high, connect it to the 3.3v pin of the encoder.
 
 The address that an encoder is on can be set when creating a new encoder object.
 
@@ -37,3 +39,12 @@ It is possible to connect more than 4 encoders to one I2C bus. The first 5 bits 
 | HIGH/3.3 | LOW/nc | 0b1000010 = 66 |
 | HIGH/3.3 | HIGH/3.3 | 0b1000011 = 67 |
 
+### SoftWire ([software I2C library](https://github.com/stevemarple/SoftWire))
+
+Add `#define J_ENCODER_AS5048_I2C_USE_SOFTWIRE` to the top of your program to use SoftWire
+
+`SoftWire sw(SDA, SCL);`
+
+and pass a reference to the SoftWire object when you call begin() for the encoder like: `enc.begin(&sw);`
+
+don't forget pullup resistors
