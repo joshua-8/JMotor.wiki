@@ -22,7 +22,18 @@ for 5v microcontrollers:
 [this arduino reference page for I2C tells what pins are SDA and SCL on some standard Arduino boards](https://www.arduino.cc/en/reference/wire)
 
 
-### address changing
+### address setting
 
+You can get the encoder to have one of 4 different I2C addresses by changing the states of the two pins labeled A1 and A2. The pins get pulled LOW by default so leaving them disconnected default to address 64. To pull a pin high, connect it to the 3.3v pin of the encoder (not 5 volts!).
 
+The address that an encoder is on can be set when creating a new encoder object.
+
+It is possible to connect more than 4 encoders to one I2C bus. The first 5 bits of the 7 bit address can be reprogrammed. See the datasheet or [this](https://github.com/sosandroid/AMS_AS5048B) other library for the encoder for how to do that.
+
+| A1 state | A2 state | address |
+|------|------|------|
+| LOW/nc | LOW/nc | 0b1000000 = 64 |
+| LOW/nc | HIGH/3.3 | 0b1000001 = 65 |
+| HIGH/3.3 | LOW/nc | 0b1000010 = 66 |
+| HIGH/3.3 | HIGH/3.3 | 0b1000011 = 67 |
 
