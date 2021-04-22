@@ -23,7 +23,7 @@ for 5v microcontrollers:
 
 [this arduino reference page for I2C tells what pins are SDA and SCL on some standard Arduino boards](https://www.arduino.cc/en/reference/wire)
 
-Remember to add pull up resistors on I2C lines (~4.7k for 5v, ~2.4k for 3.3v microcontrollers).
+_**Remember to add pull up resistors on I2C lines (~4.7k for 5v, ~2.4k for 3.3v microcontrollers).**_
 
 
 ### address setting
