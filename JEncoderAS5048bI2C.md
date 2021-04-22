@@ -2,6 +2,8 @@
 
 Communicates with [this](https://ams.com/as0548b) absolute encoder (over I2C). The encoder provides angle measurements not just relative rotation, but has to be continuously polled and needs additional code to count revolutions (since it doesn't work with interrupts)
 
+### Don't forget to call `yourEncoder.run();` as frequently as possible or the encoder won't update!
+
 ### wiring to this encoder
 For 3.3v microcontrollers:
 | microcontroller pin | encoder pin |
