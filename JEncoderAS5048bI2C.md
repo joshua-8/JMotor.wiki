@@ -25,6 +25,9 @@ for 5v microcontrollers:
 
 _**Remember to add pull up resistors on I2C lines (~4.7k for 5v, ~2.4k for 3.3v microcontrollers).**_
 
+_**Also, remember to call `Wire.begin();` in `void setup()` to set up your microcontroller's I2C bus.**_
+
+_Note: on ESP32s, you can set any custom pins to use for I2C communication by specifying them in `Wire.begin(SDA,SCL);`. ESP32s also have a second I2C bus called `Wire1`, to make an encoder use this alternate bus use `encoder.useCustomWire(Wire1);` and make sure to call `Wire1.begin(SDA,SCL);` with whatever pins you want to use._
 
 ### address setting
 
@@ -41,12 +44,3 @@ It is possible to connect more than 4 encoders to one I2C bus. The first 5 bits 
 | HIGH/3.3 | LOW/nc | 0b1000010 = 66 |
 | HIGH/3.3 | HIGH/3.3 | 0b1000011 = 67 |
 
-### SoftWire ([software I2C library](https://github.com/stevemarple/SoftWire))
-
-Add `#define J_ENCODER_AS5048_I2C_USE_SOFTWIRE` to the top of your program to use SoftWire
-
-`SoftWire sw(SDA, SCL);`
-
-and pass a reference to the SoftWire object when you call begin() for the encoder like: `enc.begin(&sw);`
-
-don't forget pullup resistors
