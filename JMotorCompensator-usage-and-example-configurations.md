@@ -1,0 +1,1 @@
+for TT motor `JMotorCompStandardConfig(0, 1.4, .652, 2.6, 1.3, 4, 1.7, 100)`
