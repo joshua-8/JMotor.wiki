@@ -5,5 +5,3 @@ To use this library and enable the standard "Avr" motor drivers just download th
 
 JMotorDriverAvrServo.h is not currently available but the other Avr drivers should be.
 
-This may be fixed in the future, but currently you also need to add the following line in `void setup()` for every motor driver:
-```    myDriver.pwmDriver.PWM_RANGE = (1 << 13);```
