@@ -24,9 +24,3 @@ increments position setpoint, no acceleration limiting, like setVel but handles 
 
 (if set velocity is above motor capability, the setpoint will still get increased and the motor will catch up when the set value is reduced)
 
-### `setAccelPosDelta`
-
-increments position setpoint, but with acceleration limiting, like setVelTarget, but handles lower and higher velocities better
-
-(if set velocity is above motor capability, the setpoint will still get increased and the motor will catch up when the set value is reduced) 
-
