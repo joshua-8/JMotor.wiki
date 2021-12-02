@@ -5,6 +5,9 @@ Communicates with [this](https://ams.com/as0548b) absolute encoder (over I2C). T
 ### Don't forget to call `yourEncoder.run();` as frequently as possible or the encoder won't update!
 
 ### wiring to this encoder
+
+**Tie A1 and A2 to LOW or HIGH, don't leave floating, see "address setting" below!**
+
 For 3.3v microcontrollers:
 | microcontroller pin | encoder pin |
 | ------------- | ------------- |
@@ -39,8 +42,8 @@ It is possible to connect more than 4 encoders to one I2C bus. The first 5 bits 
 
 | A1 state | A2 state | address |
 |------|------|------|
-| LOW/nc | LOW/nc | 0b1000000 = 64 |
-| LOW/nc | HIGH/3.3 | 0b1000001 = 65 |
-| HIGH/3.3 | LOW/nc | 0b1000010 = 66 |
-| HIGH/3.3 | HIGH/3.3 | 0b1000011 = 67 |
+| LOW | LOW | 0b1000000 = 64 |
+| LOW | HIGH | 0b1000001 = 65 |
+| HIGH | LOW | 0b1000010 = 66 |
+| HIGH | HIGH | 0b1000011 = 67 |
 
