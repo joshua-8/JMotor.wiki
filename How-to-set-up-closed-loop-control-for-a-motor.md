@@ -8,6 +8,8 @@
 
 5. Choose a [MotorCompensator](https://joshua-8.github.io/JMotor/class_j_motor_compensator.html) and pass it your VoltageCompensator.
 
+     [See this page for how to do this](https://github.com/joshua-8/JMotor/wiki/JMotorCompensator-usage-and-example-configurations)
+
 6. Choose a [ControlLoop](https://joshua-8.github.io/JMotor/class_j_control_loop.html). Start with tuning values of 0.
 
 7. Finally, set up your [MotorControllerClosed](https://joshua-8.github.io/JMotor/class_j_motor_controller_closed.html) motor controller.
